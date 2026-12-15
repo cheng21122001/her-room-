@@ -1,13 +1,17 @@
 /* ==========================================================================
-   与她的房间 — 黑白剪影 / 纸雕绘本 视觉系统
-   仅使用纯黑 #000 与纯白 #fff，无渐变、无阴影、无圆角、无立体材质。
+   与她的房间 — 比亚兹莱式黑白（与犬舍同一套）
+   黑底叠孔雀翎细纹、象牙纸框、双线框、宋体。只用黑、象牙、灰。
    ========================================================================== */
 
 :root {
-  --black: #000000;
-  --white: #ffffff;
-  --panel-bg: #ffffff;
+  --black: #111111;
+  --white: #f2eee4;
+  --paper2: #e4dfd3;
+  --dim: #555555;
+  --panel-bg: #f2eee4;
   --rule: 1px solid var(--black);
+  --serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+  --peacock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='60'%3E%3Cg fill='none' stroke='%23f2eee4' stroke-width='.7' opacity='.08'%3E%3Cpath d='M20 0V60'/%3E%3Cellipse cx='20' cy='30' rx='8' ry='12'/%3E%3Cellipse cx='20' cy='32' rx='3.5' ry='5.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 60px;
 }
 
 * { box-sizing: border-box; }
@@ -15,17 +19,19 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--white);
+  background: #000 var(--peacock);
   color: var(--black);
 }
 
 body {
-  font-family: "Noto Serif SC", "Cormorant Garamond", "Songti SC", serif;
+  font-family: var(--serif);
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-weight: normal; }
 
 img, svg { display: block; }
 
@@ -42,20 +48,23 @@ button, input, select, textarea {
 
 /* 入场：手绘鱼眼窥孔望向门厅，点击推门穿入。 */
 
-.peep-body { overflow: hidden; background: var(--black); }
+.peep-body { overflow: hidden; }
 
 .peep {
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--black);
+  gap: 4vh;
   cursor: pointer;
 }
 
 .peep-photo {
-  height: 96vh;
+  height: 70vh;
+  border: 5px double var(--white);
+  box-shadow: 0 0 0 5px #000, 0 0 0 6px var(--white), 0 0 0 7px #000;
   max-width: 100vw;
   object-fit: contain;
   /* 推门时以门为焦点向前冲 */
@@ -67,34 +76,37 @@ button, input, select, textarea {
 .peep:hover .peep-photo { transform: scale(1.03); }
 
 .peep-meta {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 5vh;
+  position: relative;
   text-align: center;
-  color: var(--white);
+  color: var(--black);
+  background: var(--white);
+  border: 5px double var(--black);
+  box-shadow: 0 0 0 5px var(--white), 0 0 0 6px #000, 0 0 0 7px var(--white);
+  padding: 1.1rem 2.6rem 1.2rem;
   z-index: 2;
-  /* 让文字浮在窥孔下方的黑暗里 */
-  text-shadow: 0 0 18px #000, 0 0 8px #000;
 }
 
 .peep-kicker {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 0.72rem;
   letter-spacing: 0.42em;
-  opacity: 0.72;
+  color: var(--dim);
 }
 
 .peep-title {
-  margin: 0.55rem 0 0.85rem;
+  margin: 0.45rem 0 0.75rem;
   font-size: clamp(1.4rem, 4vw, 2.1rem);
-  font-weight: 600;
+  font-weight: normal;
   letter-spacing: 0.34em;
 }
 
 .peep-hint {
+  display: inline-block;
   margin: 0;
+  padding: 0.1rem 0.6rem 0.1rem 1.2rem;
+  background: var(--black);
+  color: var(--white);
   font-size: 0.9rem;
   letter-spacing: 0.6em;
   animation: peep-breathe 2.4s ease-in-out infinite;
@@ -143,16 +155,28 @@ button, input, select, textarea {
 
 /* --------------------------------- Sidebar --------------------------------- */
 
-.app-body { display: flex; min-height: 100vh; }
+.app-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  min-height: 100vh;
+  padding: 26px 26px 34px;
+}
+
+/* 象牙纸框：双线 + 外圈细线 */
+.sidebar, .app-main {
+  background: var(--white);
+  border: 5px double var(--black);
+  box-shadow: 0 0 0 5px var(--white), 0 0 0 6px #000, 0 0 0 7px var(--white);
+}
 
 .sidebar {
   flex: 0 0 220px;
-  border-right: 2px solid var(--black);
   display: flex;
   flex-direction: column;
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: 26px;
+  height: calc(100vh - 52px);
   overflow-y: auto;
 }
 
@@ -160,8 +184,8 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 1.75rem 1.5rem;
-  border-bottom: 2px solid var(--black);
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--black);
 }
 
 .brand-figure { width: 28px; height: 56px; color: var(--black); flex-shrink: 0; }
@@ -171,34 +195,36 @@ button, input, select, textarea {
 .brand-title {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: normal;
+  letter-spacing: 0.24em;
 }
 
 .brand-sub {
   margin: 0.2rem 0 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 0.62rem;
   letter-spacing: 0.28em;
   opacity: 0.6;
 }
 
-.sidebar-nav { display: flex; flex-direction: column; padding: 1rem 0; flex: 1; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 8px; padding: 1.1rem 1.1rem; flex: 1; }
 
 .sidebar-link {
-  padding: 0.65rem 1.5rem;
+  padding: 0.3rem 1rem;
   font-size: 0.92rem;
-  letter-spacing: 0.12em;
-  border-left: 4px solid transparent;
-}
-
-.sidebar-link:hover { border-left-color: var(--black); }
-
-.sidebar-link--active {
+  letter-spacing: 0.2em;
   background: var(--black);
   color: var(--white);
-  border-left-color: var(--black);
+  border: 1px solid var(--black);
 }
+
+.sidebar-link:hover,
+.sidebar-link--active {
+  background: var(--white);
+  color: var(--black);
+}
+
+.sidebar-link--active { border: 3px double var(--black); padding: calc(0.3rem - 2px) calc(1rem - 2px); }
 
 .sidebar-foot {
   border-top: 1px solid var(--black);
@@ -210,15 +236,16 @@ button, input, select, textarea {
   font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--dim);
 }
 
 .sidebar-foot-links { font-size: 0.85rem; letter-spacing: 0.1em; display: flex; gap: 0.5rem; }
-.sidebar-foot-links a { border-bottom: 1px solid var(--black); }
+.sidebar-foot-links a { text-decoration: underline; text-underline-offset: 3px; }
+.sidebar-foot-links a:hover { background: var(--black); color: var(--white); text-decoration: none; }
 
 /* ---------------------------------- Main ----------------------------------- */
 
-.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: calc(100vh - 60px); }
 
 .site-main { flex: 1; width: 100%; }
 
@@ -229,17 +256,17 @@ button, input, select, textarea {
 }
 
 .site-footer {
-  border-top: 2px solid var(--black);
+  border-top: 1px solid var(--black);
   text-align: center;
   padding: 1.5rem;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  opacity: 0.75;
+  color: var(--dim);
 }
 
 .page-head { text-align: center; margin-bottom: 3rem; }
-.page-title { margin: 0; font-size: 2rem; letter-spacing: 0.2em; }
-.page-sub { margin: 0.5rem 0 0; font-size: 0.85rem; letter-spacing: 0.12em; opacity: 0.65; }
+.page-title { margin: 0; font-size: 2rem; font-weight: normal; letter-spacing: 0.4em; padding-left: 0.4em; }
+.page-sub { margin: 0.5rem 0 0; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--dim); }
 
 /* ------------------------------- Search panel ------------------------------ */
 
@@ -256,7 +283,7 @@ button, input, select, textarea {
   letter-spacing: 0.03em;
 }
 
-.search-input::placeholder { color: var(--black); opacity: 0.4; }
+.search-input::placeholder { color: #777; }
 
 .filter-row {
   display: flex;
@@ -282,9 +309,8 @@ button, input, select, textarea {
   transition: background 0.15s, color 0.15s;
 }
 
-.btn-search { background: var(--black); color: var(--white); }
-.btn-search:hover { background: var(--white); color: var(--black); }
-.btn-clear:hover, .btn-outline:hover { background: var(--black); color: var(--white); }
+.btn-search, .btn-clear, .btn-outline { background: var(--black); color: var(--white); letter-spacing: 0.2em; }
+.btn-search:hover, .btn-clear:hover, .btn-outline:hover { background: var(--white); color: var(--black); }
 
 .result-count {
   margin-top: 1.25rem;
@@ -294,7 +320,8 @@ button, input, select, textarea {
   opacity: 0.6;
 }
 
-.random-link { border-bottom: 1px solid var(--black); }
+.random-link { text-decoration: underline; text-underline-offset: 3px; }
+.random-link:hover { background: var(--black); color: var(--white); text-decoration: none; }
 
 /* --------------------------------- Case grid -------------------------------- */
 
@@ -319,7 +346,7 @@ button, input, select, textarea {
 }
 
 .case-card--dark {
-  --panel-bg: #000000;
+  --panel-bg: #111111;
   background: var(--black);
   color: var(--white);
 }
@@ -327,7 +354,7 @@ button, input, select, textarea {
 .case-no {
   margin: 0;
   align-self: flex-start;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 0.75rem;
   letter-spacing: 0.25em;
   opacity: 0.6;
@@ -374,8 +401,8 @@ button, input, select, textarea {
   padding: 3rem 1.5rem;
 }
 
-.band--white { background: var(--white); color: var(--black); --panel-bg: #ffffff; }
-.band--black { background: var(--black); color: var(--white); --panel-bg: #000000; }
+.band--white { background: var(--white); color: var(--black); --panel-bg: #f2eee4; }
+.band--black { background: var(--black); color: var(--white); --panel-bg: #111111; }
 
 .band-inner { max-width: 640px; margin: 0 auto; }
 
@@ -388,9 +415,9 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: clamp(10rem, 30vw, 20rem);
-  font-weight: 600;
+  font-weight: normal;
   color: var(--white);
   -webkit-text-stroke: 1px var(--black);
   text-stroke: 1px var(--black);
@@ -403,7 +430,7 @@ button, input, select, textarea {
 
 .detail-no {
   margin: 0 0 1rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 0.85rem;
   letter-spacing: 0.4em;
 }
@@ -438,7 +465,7 @@ button, input, select, textarea {
 
 .info-list { margin: 0; text-align: left; }
 .info-row { display: flex; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px dotted currentColor; }
-.info-row dt { flex: 0 0 4.5rem; font-weight: 600; letter-spacing: 0.05em; }
+.info-row dt { flex: 0 0 4.5rem; font-weight: normal; letter-spacing: 0.05em; }
 .info-row dd { margin: 0; flex: 1; }
 
 /* ------------------------- Detail page: event timeline --------------------- */
@@ -486,8 +513,8 @@ button, input, select, textarea {
 
 .event-date {
   display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-weight: normal;
   font-size: 1.05rem;
   letter-spacing: 0.08em;
 }
@@ -501,7 +528,7 @@ button, input, select, textarea {
   line-height: 2;
 }
 .story-para:last-child { margin-bottom: 0; }
-.story-para::first-letter { font-size: 1.15em; font-weight: 600; }
+.story-para::first-letter { font-size: 1.15em; font-weight: normal; }
 
 /* --------------------------- Timeline: door hall --------------------------- */
 
@@ -540,7 +567,7 @@ button, input, select, textarea {
 }
 
 .door-void-no {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   opacity: 0.7;
@@ -575,9 +602,9 @@ button, input, select, textarea {
   padding: 0.08em 0.5em;
   background: var(--white);
   border: 1px solid var(--black);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: normal;
   letter-spacing: 0.06em;
   line-height: 1.1;
 }
@@ -642,10 +669,10 @@ button, input, select, textarea {
   gap: 0.35rem;
 }
 
-.related-card:hover { background: var(--white); color: var(--black); --panel-bg: #ffffff; }
+.related-card:hover { background: var(--white); color: var(--black); --panel-bg: #f2eee4; }
 
 .related-symbol { width: 32px; height: 32px; }
-.related-no { font-family: "Cormorant Garamond", serif; font-size: 0.7rem; letter-spacing: 0.25em; opacity: 0.6; }
+.related-no { font-family: var(--serif); font-size: 0.7rem; letter-spacing: 0.25em; opacity: 0.6; }
 .related-name { font-size: 0.95rem; letter-spacing: 0.05em; }
 .related-meta { font-size: 0.7rem; opacity: 0.65; }
 
@@ -687,7 +714,7 @@ button, input, select, textarea {
 
 .bar { display: block; height: 1.1rem; background: var(--black); min-width: 2px; }
 
-.bar-count { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 0.95rem; }
+.bar-count { font-family: var(--serif); font-weight: normal; font-size: 0.95rem; }
 
 /* -------------------------------- Glossary --------------------------------- */
 
@@ -699,7 +726,7 @@ button, input, select, textarea {
 
 .glossary-term {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: normal;
   letter-spacing: 0.1em;
   display: flex;
   align-items: baseline;
@@ -707,7 +734,7 @@ button, input, select, textarea {
 }
 
 .glossary-term-en {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-weight: 400;
   font-size: 0.85rem;
   letter-spacing: 0.2em;
@@ -746,9 +773,9 @@ button, input, select, textarea {
 .stat-card:hover .stat-num { font-style: italic; }
 
 .stat-num {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--serif);
   font-size: 3rem;
-  font-weight: 600;
+  font-weight: normal;
   line-height: 1;
 }
 
@@ -771,11 +798,11 @@ button, input, select, textarea {
 }
 
 .latest-item:last-child { border-bottom: none; }
-.latest-item:hover { background: var(--black); color: var(--white); --panel-bg: #000000; }
+.latest-item:hover { background: var(--black); color: var(--white); --panel-bg: #111111; }
 
 .latest-symbol { width: 36px; height: 36px; flex-shrink: 0; }
 .latest-body { display: flex; flex-direction: column; min-width: 0; }
-.latest-no { font-family: "Cormorant Garamond", serif; font-size: 0.7rem; letter-spacing: 0.25em; opacity: 0.6; }
+.latest-no { font-family: var(--serif); font-size: 0.7rem; letter-spacing: 0.25em; opacity: 0.6; }
 .latest-name { font-size: 1.05rem; letter-spacing: 0.05em; }
 .latest-meta { font-size: 0.75rem; opacity: 0.65; }
 
@@ -887,26 +914,27 @@ button, input, select, textarea {
 /* ---------------------------------- Responsive -------------------------------- */
 
 @media (max-width: 760px) {
-  .app-body { flex-direction: column; }
+  .app-body { flex-direction: column; align-items: stretch; gap: 24px; padding: 14px 12px 24px; }
 
   .sidebar {
     flex: none;
     position: static;
     height: auto;
-    border-right: none;
-    border-bottom: 2px solid var(--black);
   }
+
+  .app-main { min-height: 0; }
 
   .sidebar-brand { padding: 1rem 1.25rem; border-bottom: 1px solid var(--black); }
 
   .sidebar-nav {
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 0.5rem 0.75rem;
+    gap: 6px;
+    padding: 0.7rem 0.9rem;
   }
 
-  .sidebar-link { padding: 0.4rem 0.75rem; border-left: none; font-size: 0.85rem; }
-  .sidebar-link--active { border-left: none; }
+  .sidebar-link { padding: 0.15rem 0.7rem; font-size: 0.85rem; letter-spacing: 0.12em; }
+  .sidebar-link--active { padding: calc(0.15rem - 2px) calc(0.7rem - 2px); }
 
   .sidebar-foot { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 1.25rem; }
   .sidebar-foot-label { margin: 0; }
@@ -932,6 +960,8 @@ button, input, select, textarea {
 
   /* 门厅：小屏收窄 */
   .door-hall { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1.75rem 1rem; }
-  .peep-photo { height: auto; width: 100vw; }
+  .peep-photo { height: auto; width: calc(100vw - 40px); }
+  .peep-meta { padding: 0.9rem 1rem 1rem; max-width: calc(100vw - 28px); }
+  .peep-kicker { letter-spacing: 0.24em; }
   .peep-title { letter-spacing: 0.2em; }
 }
