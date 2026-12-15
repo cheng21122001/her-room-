@@ -4,9 +4,9 @@
    ========================================================================== */
 
 :root {
-  --black: #000000;
-  --white: #ffffff;
-  --panel-bg: #ffffff;
+  --black: #2a1d23;
+  --white: #f2e8e8;
+  --panel-bg: #f2e8e8;
   --rule: 1px solid var(--black);
 }
 
@@ -75,7 +75,7 @@ button, input, select, textarea {
   color: var(--white);
   z-index: 2;
   /* 让文字浮在窥孔下方的黑暗里 */
-  text-shadow: 0 0 18px #000, 0 0 8px #000;
+  text-shadow: 0 0 18px #2a1d23, 0 0 8px #2a1d23;
 }
 
 .peep-kicker {
@@ -319,7 +319,7 @@ button, input, select, textarea {
 }
 
 .case-card--dark {
-  --panel-bg: #000000;
+  --panel-bg: #2a1d23;
   background: var(--black);
   color: var(--white);
 }
@@ -374,8 +374,8 @@ button, input, select, textarea {
   padding: 3rem 1.5rem;
 }
 
-.band--white { background: var(--white); color: var(--black); --panel-bg: #ffffff; }
-.band--black { background: var(--black); color: var(--white); --panel-bg: #000000; }
+.band--white { background: var(--white); color: var(--black); --panel-bg: #f2e8e8; }
+.band--black { background: var(--black); color: var(--white); --panel-bg: #2a1d23; }
 
 .band-inner { max-width: 640px; margin: 0 auto; }
 
@@ -642,7 +642,7 @@ button, input, select, textarea {
   gap: 0.35rem;
 }
 
-.related-card:hover { background: var(--white); color: var(--black); --panel-bg: #ffffff; }
+.related-card:hover { background: var(--white); color: var(--black); --panel-bg: #f2e8e8; }
 
 .related-symbol { width: 32px; height: 32px; }
 .related-no { font-family: "Cormorant Garamond", serif; font-size: 0.7rem; letter-spacing: 0.25em; opacity: 0.6; }
@@ -771,7 +771,7 @@ button, input, select, textarea {
 }
 
 .latest-item:last-child { border-bottom: none; }
-.latest-item:hover { background: var(--black); color: var(--white); --panel-bg: #000000; }
+.latest-item:hover { background: var(--black); color: var(--white); --panel-bg: #2a1d23; }
 
 .latest-symbol { width: 36px; height: 36px; flex-shrink: 0; }
 .latest-body { display: flex; flex-direction: column; min-width: 0; }
@@ -935,3 +935,13 @@ button, input, select, textarea {
   .peep-photo { height: auto; width: 100vw; }
   .peep-title { letter-spacing: 0.2em; }
 }
+
+/* —— 她的房间：旧墙纸的浅玫瑰灰底、梅子墨色，正文区隐约一层竖条墙纸纹 —— */
+body:not(.peep-body) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(125, 63, 76, .06) 22px 23px, transparent 23px 46px),
+    var(--white);
+}
+::selection { background: #7d3f4c; color: #f2e8e8; }
+.sidebar { background: #eadcdd; }
+.sidebar-link--active { background: #7d3f4c; border-left-color: #7d3f4c; }
